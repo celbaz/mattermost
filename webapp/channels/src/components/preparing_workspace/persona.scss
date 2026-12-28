@@ -1,0 +1,37 @@
+@use 'utils/mixins';
+
+.Persona-body {
+    .Persona__roles {
+        display: flex;
+        max-width: 540px;
+        flex-wrap: wrap;
+        justify-content: center;
+        margin: 0 auto 24px;
+        gap: 8px;
+    }
+
+    .Persona__role {
+        padding: 10px 20px;
+        border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+        border-radius: 20px;
+        background: var(--center-channel-bg);
+        cursor: pointer;
+        font-weight: 600;
+
+        &:hover {
+            border-color: rgba(var(--button-bg-rgb), 0.56);
+        }
+
+        &--selected {
+            border-color: var(--button-bg);
+            background: rgba(var(--button-bg-rgb), 0.08);
+            color: var(--button-bg);
+        }
+    }
+
+    .persona-skip-btn {
+        margin-left: 8px;
+    }
+}
+
+@include mixins.simple-in-and-out("Persona");

@@ -22,6 +22,8 @@ const (
 	SystemPluginEventBusCauseKey           = "PluginEventBusCauseKey"
 	SystemInstallationDateKey              = "InstallationDate"
 	SystemOrganizationName                 = "OrganizationName"
+	SystemOnboardingUseCase                = "OnboardingUseCase"
+	SystemOnboardingPersona                = "OnboardingPersona"
 	SystemFirstAdminRole                   = "FirstAdminRole"
 	SystemFirstServerRunTimestampKey       = "FirstServerRunTimestamp"
 	SystemClusterEncryptionKey             = "ClusterEncryptionKey"

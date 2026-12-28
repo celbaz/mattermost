@@ -5,4 +5,6 @@ export type CompleteOnboardingRequest = {
     organization: string;
     install_plugins: string[];
     site_url?: string;
+    use_case?: string[];
+    persona?: string;
 };

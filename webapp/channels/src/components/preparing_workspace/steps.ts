@@ -5,6 +5,8 @@ import deepFreeze from 'mattermost-redux/utils/deep_freeze';
 
 export const WizardSteps = {
     Organization: 'Organization',
+    UseCase: 'UseCase',
+    Persona: 'Persona',
     SiteUrl: 'SiteUrl',
     Plugins: 'Plugins',
     InviteMembers: 'InviteMembers',
@@ -62,6 +64,12 @@ export type Form = {
         playbooks: boolean;
         channels: boolean;
     };
+    persona: {
+        role: string;
+
+        // set if user clicks skip for now
+        skipped: boolean;
+    };
     plugins: {
         github: boolean;
         gitlab: boolean;
@@ -90,6 +98,10 @@ export const emptyForm = deepFreeze({
         boards: false,
         playbooks: false,
         channels: false,
+    },
+    persona: {
+        role: '',
+        skipped: false,
     },
     plugins: {
         github: false,

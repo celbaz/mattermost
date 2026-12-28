@@ -113,6 +113,28 @@ func (a *App) CompleteOnboarding(rctx request.CTX, request *model.CompleteOnboar
 		}
 	}
 
+	// The use case and persona steps drive post-setup recommendations (templates, integrations),
+	// so a failed save is logged but never blocks onboarding.
+	if len(request.UseCase) > 0 {
+		err := a.Srv().Store().System().SaveOrUpdate(&model.System{
+			Name:  model.SystemOnboardingUseCase,
+			Value: strings.Join(request.UseCase, ","),
+		})
+		if err != nil {
+			rctx.Logger().Error("failed to save onboarding use case", mlog.Err(err))
+		}
+	}
+
+	if request.Persona != "" {
+		err := a.Srv().Store().System().SaveOrUpdate(&model.System{
+			Name:  model.SystemOnboardingPersona,
+			Value: request.Persona,
+		})
+		if err != nil {
+			rctx.Logger().Error("failed to save onboarding persona", mlog.Err(err))
+		}
+	}
+
 	pluginsEnvironment := a.Channels().GetPluginsEnvironment()
 	if pluginsEnvironment == nil {
 		return savedSiteURL, a.markAdminOnboardingComplete(rctx)

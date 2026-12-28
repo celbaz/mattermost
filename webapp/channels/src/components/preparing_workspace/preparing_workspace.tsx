@@ -31,9 +31,11 @@ import InviteMembers from './invite_members';
 import InviteMembersIllustration from './invite_members_illustration';
 import LaunchingWorkspace, {START_TRANSITIONING_OUT} from './launching_workspace';
 import Organization from './organization';
+import Persona from './persona';
 import Plugins from './plugins';
 import Progress from './progress';
 import SiteUrl from './site_url';
+import UseCase from './use_case';
 import {invalidSiteUrlMessage} from './site_url_status';
 import {
     WizardSteps,
@@ -105,6 +107,8 @@ const PreparingWorkspace = ({
 
     const stepOrder = [
         isSelfHosted && WizardSteps.Organization,
+        WizardSteps.UseCase,
+        WizardSteps.Persona,
         showSiteUrlStep && WizardSteps.SiteUrl,
         pluginsEnabled && WizardSteps.Plugins,
         WizardSteps.InviteMembers,
@@ -253,10 +257,16 @@ const PreparingWorkspace = ({
 
         // This endpoint sets setup complete state, so we need to make this request
         // even if admin skipped submitting plugins.
+        const useCases = Object.entries(form.useCase).
+            filter(([, selected]) => selected).
+            map(([useCase]) => useCase);
+
         const completeSetupRequest = {
             organization: form.organization,
             install_plugins: pluginsToSetup,
             site_url: siteUrlToSend,
+            use_case: useCases,
+            persona: form.persona.skipped ? undefined : form.persona.role,
         };
 
         try {
@@ -340,6 +350,19 @@ const PreparingWorkspace = ({
             ...form,
             plugins: {
                 ...form.plugins,
+                skipped,
+            },
+        });
+    }, [form]);
+
+    const skipPersona = useCallback((skipped: boolean) => {
+        if (skipped === form.persona.skipped) {
+            return;
+        }
+        setForm({
+            ...form,
+            persona: {
+                ...form.persona,
                 skipped,
             },
         });
@@ -431,6 +454,49 @@ const PreparingWorkspace = ({
                     className='child-page'
                     createTeam={createTeam}
                     updateTeam={updateTeam}
+                />
+
+                <UseCase
+                    show={shouldShowPage(WizardSteps.UseCase)}
+                    next={makeNext(WizardSteps.UseCase)}
+                    previous={previous}
+                    transitionDirection={getTransitionDirection(WizardSteps.UseCase)}
+                    options={form.useCase}
+                    setOption={(option: keyof Form['useCase']) => {
+                        setForm({
+                            ...form,
+                            useCase: {
+                                ...form.useCase,
+                                [option]: !form.useCase[option],
+                            },
+                        });
+                    }}
+                    className='child-page'
+                />
+
+                <Persona
+                    show={shouldShowPage(WizardSteps.Persona)}
+                    next={() => {
+                        skipPersona(false);
+                        makeNext(WizardSteps.Persona)();
+                    }}
+                    skip={() => {
+                        skipPersona(true);
+                        makeNext(WizardSteps.Persona)();
+                    }}
+                    previous={previous}
+                    transitionDirection={getTransitionDirection(WizardSteps.Persona)}
+                    role={form.persona.role}
+                    setRole={(role: string) => {
+                        setForm({
+                            ...form,
+                            persona: {
+                                role,
+                                skipped: false,
+                            },
+                        });
+                    }}
+                    className='child-page'
                 />
 
                 <SiteUrl

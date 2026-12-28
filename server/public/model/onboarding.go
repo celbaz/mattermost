@@ -13,12 +13,16 @@ type CompleteOnboardingRequest struct {
 	Organization   string   `json:"organization"`       // Organization is the name of the organization
 	InstallPlugins []string `json:"install_plugins"`    // InstallPlugins is a list of plugins to be installed
 	SiteURL        string   `json:"site_url,omitempty"` // SiteURL is saved as ServiceSettings.SiteURL if none is set yet
+	UseCase        []string `json:"use_case,omitempty"` // UseCase is what the admin said the workspace is for (channels, playbooks, boards)
+	Persona        string   `json:"persona,omitempty"`  // Persona is the kind of team the admin said they are setting up
 }
 
 func (r *CompleteOnboardingRequest) Auditable() map[string]any {
 	return map[string]any{
 		"install_plugins": r.InstallPlugins,
 		"site_url":        r.SiteURL,
+		"use_case":        r.UseCase,
+		"persona":         r.Persona,
 	}
 }
 

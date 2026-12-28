@@ -1,0 +1,64 @@
+@use 'utils/mixins';
+
+.UseCase-body {
+    .UseCase__options {
+        display: flex;
+        max-width: 540px;
+        flex-direction: column;
+        padding: 0;
+        margin: 0 auto 24px;
+        gap: 8px;
+        list-style: none;
+    }
+
+    .UseCase__option {
+        display: grid;
+        width: 100%;
+        padding: 12px 16px;
+        border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+        border-radius: 4px;
+        background: var(--center-channel-bg);
+        cursor: pointer;
+        grid-template-columns: 32px 1fr 24px;
+        grid-template-rows: auto auto;
+        text-align: left;
+
+        &:hover {
+            border-color: rgba(var(--button-bg-rgb), 0.56);
+        }
+
+        &--selected {
+            border-color: var(--button-bg);
+            box-shadow: inset 0 0 0 1px var(--button-bg);
+        }
+
+        > .icon {
+            grid-column: 1;
+            grid-row: 1 / span 2;
+            align-self: center;
+            font-size: 24px;
+        }
+    }
+
+    .UseCase__option-label {
+        grid-column: 2;
+        grid-row: 1;
+        font-weight: 600;
+    }
+
+    .UseCase__option-description {
+        grid-column: 2;
+        grid-row: 2;
+        color: rgba(var(--center-channel-color-rgb), 0.72);
+        font-size: 12px;
+    }
+
+    .UseCase__option-check {
+        grid-column: 3;
+        grid-row: 1 / span 2;
+        align-self: center;
+        color: var(--button-bg);
+    }
+}
+
+@include mixins.simple-in-and-out("UseCase");
