@@ -51,6 +51,7 @@ import type {PropsFromRedux} from './index';
 import 'plugins/export';
 
 const MobileViewWatcher = makeAsyncComponent('MobileViewWatcher', () => import('components/mobile_view_watcher'));
+const SnakeEasterEgg = makeAsyncComponent('SnakeEasterEgg', () => import('components/snake_easter_egg/snake_easter_egg'));
 const WindowSizeObserver = makeAsyncComponent('WindowSizeObserver', () => import('components/window_size_observer/WindowSizeObserver'));
 const ErrorPage = makeAsyncComponent('ErrorPage', () => import('components/error_page'));
 const Login = makeAsyncComponent('LoginController', () => import('components/login/login'));
@@ -322,6 +323,7 @@ export default class Root extends React.PureComponent<Props, State> {
                     <MobileViewWatcher/>
                     <LuxonController/>
                     <PerformanceReporterController/>
+                    <SnakeEasterEgg/>
                     <Switch>
                         <Route
                             path={'/error'}
