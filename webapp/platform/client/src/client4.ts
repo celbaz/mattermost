@@ -159,6 +159,7 @@ import type {
     GetFilteredUsersStatsOpts,
     UserCustomStatus,
 } from '@mattermost/types/users';
+import type {Wallet, WalletTransaction} from '@mattermost/types/wallet';
 import type {DeepPartial, PartialExcept, RelationOneToOne} from '@mattermost/types/utilities';
 
 import {cleanUrlForLogging} from './errors';
@@ -5006,6 +5007,31 @@ export default class Client4 {
         return this.doFetch<string[]>(
             `${this.getPermissionsRoute()}/ancillary`,
             {method: 'post', body: JSON.stringify(subsectionPermissions)},
+        );
+    };
+
+    getWalletRoute(userId: string) {
+        return `${this.getUserRoute(userId)}/wallet`;
+    }
+
+    getWallet = (userId: string) => {
+        return this.doFetch<Wallet>(
+            this.getWalletRoute(userId),
+            {method: 'get'},
+        );
+    };
+
+    topUpWallet = (userId: string, amountCents: number) => {
+        return this.doFetch<WalletTransaction>(
+            `${this.getWalletRoute(userId)}/top_up`,
+            {method: 'post', body: JSON.stringify({amount_cents: amountCents})},
+        );
+    };
+
+    chargeWallet = (userId: string, amountCents: number, description: string) => {
+        return this.doFetch<WalletTransaction>(
+            `${this.getWalletRoute(userId)}/charge`,
+            {method: 'post', body: JSON.stringify({amount_cents: amountCents, description})},
         );
     };
 

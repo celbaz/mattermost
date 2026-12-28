@@ -1,0 +1,46 @@
+.WalletPayment {
+    display: flex;
+    flex-direction: column;
+    padding: 16px;
+    border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+    border-radius: 4px;
+    gap: 12px;
+
+    &--error,
+    &--loading {
+        flex-direction: row;
+        align-items: center;
+        color: rgba(var(--center-channel-color-rgb), 0.72);
+        gap: 8px;
+    }
+
+    .WalletPayment__balance {
+        font-size: 16px;
+        font-weight: 600;
+    }
+
+    .WalletPayment__top-up {
+        display: flex;
+        gap: 8px;
+    }
+
+    .WalletPayment__top-up-input {
+        width: 96px;
+        padding: 6px 10px;
+        border: 1px solid rgba(var(--center-channel-color-rgb), 0.16);
+        border-radius: 4px;
+    }
+
+    .WalletPayment__insufficient {
+        color: var(--error-text);
+        font-size: 12px;
+    }
+
+    .WalletPayment__action-error {
+        display: flex;
+        align-items: center;
+        color: var(--error-text);
+        font-size: 12px;
+        gap: 4px;
+    }
+}

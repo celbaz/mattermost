@@ -445,6 +445,8 @@ const (
 const (
 	AuditEventClearServerBusy            = "clearServerBusy"            // clear server busy status to allow normal operations
 	AuditEventCompleteOnboarding         = "completeOnboarding"         // complete system onboarding process
+	AuditEventTopUpWallet                = "topUpWallet"                // add funds to a user's wallet
+	AuditEventChargeWallet               = "chargeWallet"               // charge a payment against a user's wallet
 	AuditEventDatabaseRecycle            = "databaseRecycle"            // closes active connections
 	AuditEventDownloadLogs               = "downloadLogs"               // download server log files
 	AuditEventGenerateSupportPacket      = "generateSupportPacket"      // generate support packet with server diagnostics and logs
